@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La nube en ARGIA | Instalación Conectada</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-slate-900 text-white">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+      <a href="index.html" class="font-bold text-lg">ARGIA <span class="text-amber-400">Instalación Conectada</span></a>
+      <nav aria-label="Menú principal" class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-300">
+        <a href="index.html" class="hover:text-white">Inicio</a>
+        <a href="nube.html" aria-current="page" class="text-white">La nube</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl mx-auto w-full px-4 py-10 sm:py-14">
+    <p class="uppercase tracking-widest text-sm text-amber-700 font-semibold">Conceptos básicos</p>
+    <h1 class="text-3xl sm:text-4xl font-bold mt-2">La nube en ARGIA</h1>
+    <p class="mt-4 text-lg text-slate-600 max-w-3xl">
+      La nube permite guardar datos y utilizar programas en servidores conectados a Internet,
+      en vez de depender solo del ordenador de la oficina. Por ejemplo, ARGIA podría consultar
+      desde la oficina las lecturas que envía el analizador de un cuadro.
+    </p>
+
+    <section class="mt-10 rounded-2xl bg-slate-900 p-6 sm:p-8 text-white" aria-labelledby="analogia">
+      <h2 id="analogia" class="text-2xl font-bold">Una comparación eléctrica</h2>
+      <p class="mt-3 text-slate-200">
+        La nube se parece a la red eléctrica: no hace falta construir una central en casa para
+        tener electricidad. Se utiliza una infraestructura compartida y se paga según el servicio
+        y el plan contratado. De forma parecida, una empresa puede usar servidores de un proveedor
+        sin comprarlos ni mantenerlos en sus propias oficinas.
+      </p>
+      <p class="mt-3 text-sm text-slate-300">
+        Es una comparación para entender la idea: la electricidad y los servicios digitales no
+        funcionan exactamente igual.
+      </p>
+    </section>
+
+    <section class="mt-10" aria-labelledby="modelos">
+      <h2 id="modelos" class="text-2xl font-bold">Modelos de servicio cloud</h2>
+      <p class="mt-2 text-slate-600">La diferencia está en cuánto prepara y mantiene el proveedor.</p>
+      <div class="mt-5 grid gap-4 md:grid-cols-3">
+        <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p class="text-sm font-bold uppercase tracking-wide text-amber-700">IaaS · Infraestructura</p>
+          <h3 class="mt-2 text-xl font-bold">Te alquilan la base</h3>
+          <p class="mt-3 text-slate-600">
+            Como alquilar la acometida y el cuadro: recibes la infraestructura, pero tú haces
+            la instalación y te ocupas de configurarla.
+          </p>
+          <p class="mt-3 text-slate-700"><strong>Ejemplo:</strong> alquilar un servidor virtual para instalar y mantener el programa de ARGIA.</p>
+        </article>
+
+        <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p class="text-sm font-bold uppercase tracking-wide text-amber-700">PaaS · Plataforma</p>
+          <h3 class="mt-2 text-xl font-bold">Te dan la instalación preparada</h3>
+          <p class="mt-3 text-slate-600">
+            Como recibir la instalación hecha con enchufes: tú conectas tus aparatos; en informática,
+            publicas tu propio código.
+          </p>
+          <p class="mt-3 text-slate-700"><strong>Ejemplo:</strong> publicar una aplicación de gestión de avisos sin administrar el servidor.</p>
+        </article>
+
+        <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p class="text-sm font-bold uppercase tracking-wide text-amber-700">SaaS · Software</p>
+          <h3 class="mt-2 text-xl font-bold">Solo utilizas el servicio</h3>
+          <p class="mt-3 text-slate-600">
+            Como encender la luz con un interruptor: el proveedor mantiene el sistema y tú usas
+            el programa.
+          </p>
+          <p class="mt-3 text-slate-700"><strong>Ejemplo:</strong> rellenar un formulario online para registrar un parte de intervención.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="mt-10" aria-labelledby="tipos">
+      <h2 id="tipos" class="text-2xl font-bold">Tipos de nube</h2>
+      <div class="mt-5 grid gap-4 md:grid-cols-3">
+        <article class="rounded-xl bg-white p-5 shadow-sm">
+          <h3 class="text-lg font-bold">Pública</h3>
+          <p class="mt-2 text-slate-600">El proveedor ofrece recursos a distintas organizaciones. Cada cliente utiliza sus propios servicios y permisos.</p>
+        </article>
+        <article class="rounded-xl bg-white p-5 shadow-sm">
+          <h3 class="text-lg font-bold">Privada</h3>
+          <p class="mt-2 text-slate-600">La infraestructura se reserva para una sola organización, que puede tener más control y también más tareas de gestión.</p>
+        </article>
+        <article class="rounded-xl bg-white p-5 shadow-sm">
+          <h3 class="text-lg font-bold">Híbrida</h3>
+          <p class="mt-2 text-slate-600">Combina una nube privada con servicios de nube pública. La organización decide qué sistemas utiliza en cada entorno.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="mt-10 grid gap-6 md:grid-cols-2" aria-label="Ventajas e inconvenientes">
+      <article class="rounded-xl border border-emerald-200 bg-emerald-50 p-6">
+        <h2 class="text-2xl font-bold text-emerald-900">Ventajas para ARGIA</h2>
+        <ul class="mt-4 list-disc space-y-2 pl-5 text-emerald-950">
+          <li>Consultar partes y lecturas desde distintos lugares con conexión a Internet.</li>
+          <li>Empezar sin comprar y mantener servidores propios.</li>
+          <li>Algunos servicios incluyen copias de seguridad automáticas; hay que comprobar su configuración y condiciones.</li>
+        </ul>
+      </article>
+      <article class="rounded-xl border border-amber-200 bg-amber-50 p-6">
+        <h2 class="text-2xl font-bold text-amber-950">Inconvenientes que hay que valorar</h2>
+        <ul class="mt-4 list-disc space-y-2 pl-5 text-amber-950">
+          <li>Si falla Internet, puede ser difícil acceder al servicio desde la oficina o la obra.</li>
+          <li>ARGIA depende de que el proveedor mantenga disponible el servicio.</li>
+          <li>Los datos se guardan en sistemas del proveedor, así que hay que revisar quién accede, dónde se almacenan y cómo se protegen.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 text-xs text-center py-6">
+    ARGIA Instalaciones Eléctricas S.L. · Empresa ficticia con fines educativos
+  </footer>
+</body>
+</html>
