@@ -1,10 +1,13 @@
 :root {
-  --argia-navy: #10243e;
-  --argia-blue: #1d4ed8;
-  --argia-cyan: #22d3ee;
-  --argia-amber: #f59e0b;
-  --argia-ink: #172033;
-  --argia-muted: #64748b;
+  --argia-navy: #071a33;
+  --argia-blue: #155eef;
+  --argia-blue-bright: #2e73ff;
+  --argia-cyan: #18d7dc;
+  --argia-green: #21c06b;
+  --argia-amber: #ffb21a;
+  --argia-ink: #102033;
+  --argia-muted: #5d7186;
+  --argia-paper: #eef4fa;
 }
 
 html {
@@ -13,26 +16,29 @@ html {
 
 body {
   background:
-    radial-gradient(circle at 85% 5%, rgba(34, 211, 238, 0.08), transparent 22rem),
-    #f4f7fb;
+    radial-gradient(circle at 92% 2%, rgba(24, 215, 220, 0.12), transparent 28rem),
+    linear-gradient(180deg, #f8fbff 0, var(--argia-paper) 100%);
   color: var(--argia-ink);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 .argia-header {
-  background: rgba(16, 36, 62, 0.96);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(12px);
+  background: rgba(7, 26, 51, 0.98);
+  border-bottom: 1px solid rgba(24, 215, 220, 0.22);
+  box-shadow: 0 10px 30px rgba(7, 26, 51, 0.12);
+  backdrop-filter: blur(14px);
 }
 
 .argia-brand-mark {
   align-items: center;
-  border: 1px solid rgba(34, 211, 238, 0.4);
+  background: linear-gradient(135deg, var(--argia-blue-bright), var(--argia-cyan));
+  border: 0;
   border-radius: 0.75rem;
+  box-shadow: 0 8px 18px rgba(24, 215, 220, 0.18);
   display: inline-flex;
-  height: 2.5rem;
+  height: 2.75rem;
   justify-content: center;
-  width: 2.5rem;
+  width: 2.75rem;
 }
 
 .argia-nav a {
@@ -48,59 +54,79 @@ body {
 
 .hero-panel {
   background:
-    linear-gradient(135deg, rgba(16, 36, 62, 0.98), rgba(21, 52, 86, 0.94)),
-    repeating-linear-gradient(90deg, transparent 0 47px, rgba(255, 255, 255, 0.04) 48px);
+    radial-gradient(circle at 82% 24%, rgba(24, 215, 220, 0.18), transparent 19rem),
+    linear-gradient(135deg, #071a33 0%, #0b2f62 58%, #155eef 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 28px 70px rgba(7, 26, 51, 0.22);
   position: relative;
 }
 
 .hero-panel::after {
-  border: 1px solid rgba(34, 211, 238, 0.18);
+  border: 1px solid rgba(24, 215, 220, 0.22);
   border-radius: 999px;
   content: "";
-  height: 17rem;
+  height: 22rem;
   position: absolute;
-  right: -6rem;
-  top: -8rem;
-  width: 17rem;
+  right: -8rem;
+  top: -11rem;
+  width: 22rem;
 }
 
 .eyebrow {
-  color: #b45309;
+  color: #006ee6;
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
 .hero-grid {
   background-image:
-    linear-gradient(rgba(34, 211, 238, 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(34, 211, 238, 0.12) 1px, transparent 1px);
-  background-size: 24px 24px;
+    linear-gradient(rgba(24, 215, 220, 0.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(24, 215, 220, 0.10) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.hero-visual {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 20px 45px rgba(7, 26, 51, 0.24);
+  backdrop-filter: blur(8px);
+}
+
+.metric-ring {
+  align-items: center;
+  background: radial-gradient(circle, rgba(24, 215, 220, 0.18) 0 42%, transparent 43%);
+  border: 1px solid rgba(24, 215, 220, 0.28);
+  border-radius: 999px;
+  display: flex;
+  height: 8.5rem;
+  justify-content: center;
+  width: 8.5rem;
 }
 
 .card-pro {
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  border: 1px solid #dde7f1;
+  box-shadow: 0 10px 28px rgba(30, 64, 103, 0.07);
   transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 
 .card-pro:hover {
-  border-color: #bfdbfe;
-  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.10);
-  transform: translateY(-3px);
+  border-color: #91b8ff;
+  box-shadow: 0 18px 38px rgba(30, 64, 103, 0.13);
+  transform: translateY(-4px);
 }
 
 .icon-box {
   align-items: center;
-  background: #eff6ff;
-  border: 1px solid #dbeafe;
-  border-radius: 0.75rem;
-  color: #1d4ed8;
+  background: linear-gradient(135deg, #edf4ff, #dafafa);
+  border: 1px solid #bcd3ff;
+  border-radius: 0.85rem;
+  color: var(--argia-blue);
   display: inline-flex;
-  height: 2.75rem;
+  height: 3.1rem;
   justify-content: center;
-  width: 2.75rem;
+  width: 3.1rem;
 }
 
 .status-dot {
@@ -119,7 +145,7 @@ body {
 }
 
 .cloud-arrow {
-  color: #d97706;
+  color: var(--argia-blue);
   font-size: 1.5rem;
   text-align: center;
 }
@@ -149,5 +175,10 @@ body {
   .argia-header nav[data-mobile="true"] {
     max-height: calc(100vh - 5rem);
     overflow-y: auto;
+  }
+
+  .metric-ring {
+    height: 7.5rem;
+    width: 7.5rem;
   }
 }
