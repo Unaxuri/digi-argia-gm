@@ -3,129 +3,110 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ARGIA Instalación Conectada | Nombre del alumno/a</title>
+  <title>ARGIA | Instalación Conectada</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" defer></script>
+  <script src="js/clientes.js" defer></script>
 </head>
-<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800">
-  <header class="bg-slate-900 text-white">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4">
-      <a href="index.html" class="text-lg font-bold">ARGIA <span class="text-amber-400">Instalación Conectada</span></a>
-      <nav aria-label="Menú principal" class="hidden flex-wrap gap-x-5 gap-y-2 text-sm text-slate-300 sm:flex">
-        <a href="index.html" aria-current="page" class="text-white">Inicio</a>
-        <a href="nube.html" class="hover:text-white">La nube</a>
-        <a href="partes.html" class="hover:text-white">Partes</a>
-        <a href="instalacion.html" class="hover:text-white">Instalación conectada</a>
-        <a href="tecnologias.html" class="hover:text-white">Tecnologías</a>
-        <a href="propuesta.html" class="hover:text-white">Propuesta</a>
+<body class="min-h-screen flex flex-col">
+  <header class="argia-header sticky top-0 z-50 text-white">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
+      <a href="index.html" class="flex items-center gap-3" aria-label="Inicio ARGIA">
+        <span class="argia-brand-mark">
+          <svg viewBox="0 0 24 24" class="h-5 w-5 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>
+          </svg>
+        </span>
+        <span><strong class="block leading-none">ARGIA</strong><small class="text-slate-300">Instalación Conectada</small></span>
+      </a>
+      <nav class="argia-nav hidden items-center gap-5 text-sm font-semibold text-slate-300 lg:flex" aria-label="Menú principal">
+        <a href="index.html" aria-current="page" class="py-3">Inicio</a>
+        <a href="nube.html" class="py-3">La nube</a>
+        <a href="partes.html" class="py-3">Partes</a>
+        <a href="instalacion.html" class="py-3">Instalación</a>
+        <a href="tecnologias.html" class="py-3">Tecnologías</a>
+        <a href="propuesta.html" class="py-3">Propuesta</a>
       </nav>
-      <details class="relative sm:hidden">
-        <summary class="cursor-pointer rounded-lg border border-slate-600 px-3 py-2 text-sm font-semibold">☰ Menú</summary>
-        <nav aria-label="Menú principal móvil" class="absolute right-0 z-10 mt-2 grid min-w-52 gap-1 rounded-xl bg-white p-2 text-slate-800 shadow-xl">
-          <a href="index.html" aria-current="page" class="rounded-lg bg-slate-100 px-3 py-2 font-semibold">Inicio</a>
-          <a href="nube.html" class="rounded-lg px-3 py-2 hover:bg-slate-100">La nube</a>
-          <a href="partes.html" class="rounded-lg px-3 py-2 hover:bg-slate-100">Partes</a>
-          <a href="instalacion.html" class="rounded-lg px-3 py-2 hover:bg-slate-100">Instalación conectada</a>
-          <a href="tecnologias.html" class="rounded-lg px-3 py-2 hover:bg-slate-100">Tecnologías</a>
-          <a href="propuesta.html" class="rounded-lg px-3 py-2 hover:bg-slate-100">Propuesta</a>
-        </nav>
-      </details>
+      <button type="button" data-menu-boton aria-expanded="false" aria-controls="menu-movil" class="rounded-lg border border-slate-600 px-3 py-2 font-bold lg:hidden">
+        <span aria-hidden="true">☰</span><span class="sr-only">Abrir menú</span>
+      </button>
     </div>
+    <nav id="menu-movil" data-menu-movil data-mobile="true" class="absolute left-0 right-0 hidden border-t border-slate-700 bg-slate-900 p-4 shadow-xl lg:hidden" aria-label="Menú principal móvil">
+      <div class="mx-auto grid max-w-7xl gap-1">
+        <a href="index.html" aria-current="page" class="rounded-lg bg-slate-800 px-4 py-3 font-bold">Inicio</a>
+        <a href="nube.html" class="rounded-lg px-4 py-3 hover:bg-slate-800">La nube</a>
+        <a href="partes.html" class="rounded-lg px-4 py-3 hover:bg-slate-800">Partes</a>
+        <a href="instalacion.html" class="rounded-lg px-4 py-3 hover:bg-slate-800">Instalación</a>
+        <a href="tecnologias.html" class="rounded-lg px-4 py-3 hover:bg-slate-800">Tecnologías</a>
+        <a href="propuesta.html" class="rounded-lg px-4 py-3 hover:bg-slate-800">Propuesta</a>
+      </div>
+    </nav>
   </header>
 
-  <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:py-14">
-    <section class="overflow-hidden rounded-3xl bg-slate-900 px-6 py-10 text-white sm:px-10 sm:py-14" aria-labelledby="portada">
-      <p class="font-semibold uppercase tracking-widest text-amber-400">Instalaciones eléctricas desde 2001</p>
-      <h1 id="portada" class="mt-3 max-w-3xl text-4xl font-bold leading-tight sm:text-5xl">ARGIA, instalaciones eléctricas conectadas</h1>
-      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-slate-200">
-        Somos una empresa instaladora y mantenedora de Bizkaia. Combinamos el trabajo eléctrico
-        de siempre con herramientas digitales para cuidar mejor las instalaciones de nuestros clientes.
-      </p>
-      <a href="nube.html" class="mt-7 inline-flex rounded-lg bg-amber-400 px-5 py-3 font-bold text-slate-950 hover:bg-amber-300">Conoce el proyecto</a>
-    </section>
-
-    <section class="mt-12" aria-labelledby="quienes-somos">
-      <p class="text-sm font-bold uppercase tracking-widest text-amber-700">Quiénes somos</p>
-      <h2 id="quienes-somos" class="mt-2 text-3xl font-bold">Electricidad y mantenimiento en Bizkaia</h2>
-      <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-600">
-        ARGIA Instalaciones Eléctricas S.L. es una empresa ficticia creada para este proyecto.
-        Realizamos instalaciones de baja tensión, mantenimiento de cuadros, revisiones y mejoras
-        para viviendas, comercios, comunidades e industrias.
-      </p>
-    </section>
-
-    <section class="mt-12" aria-labelledby="servicios">
-      <p class="text-sm font-bold uppercase tracking-widest text-amber-700">Qué hacemos</p>
-      <h2 id="servicios" class="mt-2 text-3xl font-bold">Nuestros servicios</h2>
-      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h3 class="text-xl font-bold">Instalaciones eléctricas</h3>
-          <p class="mt-3 leading-relaxed text-slate-600">Instalaciones de baja tensión para viviendas, comercios, naves e industrias.</p>
-        </article>
-        <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h3 class="text-xl font-bold">Mantenimiento y averías</h3>
-          <p class="mt-3 leading-relaxed text-slate-600">Revisión de cuadros eléctricos, reparación de averías y mantenimiento preventivo.</p>
-        </article>
-        <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h3 class="text-xl font-bold">Certificados y revisiones</h3>
-          <p class="mt-3 leading-relaxed text-slate-600">Boletines eléctricos y revisiones para ayudar a mantener las instalaciones en buen estado.</p>
-        </article>
-        <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h3 class="text-xl font-bold">Iluminación LED</h3>
-          <p class="mt-3 leading-relaxed text-slate-600">Mejora y renovación de sistemas de iluminación.</p>
-        </article>
-        <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h3 class="text-xl font-bold">Recarga y autoconsumo</h3>
-          <p class="mt-3 leading-relaxed text-slate-600">Puntos de recarga para vehículos eléctricos e instalaciones fotovoltaicas.</p>
-        </article>
-        <article class="rounded-2xl border border-amber-300 bg-amber-50 p-6 shadow-sm">
-          <p class="text-sm font-bold uppercase tracking-wide text-amber-800">Nuevo servicio</p>
-          <h3 class="mt-2 text-xl font-bold">Mantenimiento conectado</h3>
-          <p class="mt-3 leading-relaxed text-slate-700">Analizamos datos de los cuadros para detectar cambios y planificar el mantenimiento antes de que una avería pare la actividad.</p>
-        </article>
+  <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
+    <section class="hero-panel hero-grid overflow-hidden rounded-3xl px-6 py-12 text-white sm:px-10 sm:py-16 lg:px-14" aria-labelledby="portada">
+      <div class="relative z-10 max-w-3xl">
+        <p class="text-sm font-bold uppercase tracking-[0.18em] text-cyan-300">Instalaciones eléctricas desde 2001</p>
+        <h1 id="portada" class="mt-4 text-4xl font-black leading-tight sm:text-6xl">La electricidad también puede <span class="text-cyan-300">estar conectada.</span></h1>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-200">
+          Diseñamos, mantenemos y digitalizamos instalaciones para anticipar averías, cuidar los cuadros eléctricos y trabajar con datos reales.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="nube.html" class="rounded-lg bg-cyan-300 px-5 py-3 font-bold text-slate-950 shadow-lg shadow-cyan-950/20 transition hover:bg-cyan-200">Descubre la nube</a>
+          <a href="instalacion.html" class="rounded-lg border border-slate-500 px-5 py-3 font-bold text-white transition hover:border-cyan-300 hover:text-cyan-300">Ver instalación piloto</a>
+        </div>
       </div>
     </section>
 
-    <section class="mt-12" aria-labelledby="clientes">
-      <p class="text-sm font-bold uppercase tracking-widest text-amber-700">A quién cuidamos</p>
-      <h2 id="clientes" class="mt-2 text-3xl font-bold">Nuestros clientes</h2>
-      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <article class="rounded-2xl bg-white p-5 shadow-sm">
-          <h3 class="font-bold">Panadería Industrial Gorbeia</h3>
-          <p class="mt-2 text-slate-600">Industria alimentaria · Zeanuri</p>
-          <p class="mt-2 text-sm font-semibold text-emerald-800">Piloto de monitorización · 80 kW</p>
-        </article>
-        <article class="rounded-2xl bg-white p-5 shadow-sm">
-          <h3 class="font-bold">Comunidad de vecinos Indautxu 12</h3>
-          <p class="mt-2 text-slate-600">Comunidad de propietarios · Bilbao</p>
-          <p class="mt-2 text-sm text-slate-500">Potencia contratada: 30 kW</p>
-        </article>
-        <article class="rounded-2xl bg-white p-5 shadow-sm">
-          <h3 class="font-bold">Talleres Zubiaur</h3>
-          <p class="mt-2 text-slate-600">Taller mecánico · Basauri</p>
-          <p class="mt-2 text-sm text-slate-500">Potencia contratada: 55 kW</p>
-        </article>
-        <article class="rounded-2xl bg-white p-5 shadow-sm">
-          <h3 class="font-bold">Colegio San Fermín</h3>
-          <p class="mt-2 text-slate-600">Centro educativo · Getxo</p>
-          <p class="mt-2 text-sm text-slate-500">Potencia contratada: 120 kW</p>
-        </article>
-        <article class="rounded-2xl bg-white p-5 shadow-sm">
-          <h3 class="font-bold">Bodega Txakoli Arratia</h3>
-          <p class="mt-2 text-slate-600">Bodega · Igorre</p>
-          <p class="mt-2 text-sm text-slate-500">Potencia contratada: 45 kW</p>
-        </article>
-        <article class="rounded-2xl bg-white p-5 shadow-sm">
-          <h3 class="font-bold">Oficinas Abando Center</h3>
-          <p class="mt-2 text-slate-600">Oficinas · Bilbao</p>
-          <p class="mt-2 text-sm text-slate-500">Potencia contratada: 90 kW</p>
-        </article>
+    <section class="mt-12 sm:mt-16" aria-labelledby="quienes-somos">
+      <div class="grid gap-8 lg:grid-cols-[1.4fr_0.6fr] lg:items-end">
+        <div>
+          <p class="eyebrow">Quiénes somos</p>
+          <h2 id="quienes-somos" class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Electricidad y mantenimiento en Bizkaia</h2>
+          <p class="mt-5 max-w-3xl text-lg leading-relaxed text-slate-600">
+            ARGIA Instalaciones Eléctricas S.L. combina la experiencia técnica con herramientas digitales. Somos una empresa ficticia creada para aprender a mejorar instalaciones reales.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 text-center">
+            <strong class="block text-3xl text-blue-700">2001</strong><span class="mt-1 block text-sm text-slate-500">Año de fundación</span>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 text-center">
+            <strong class="block text-3xl text-blue-700">18</strong><span class="mt-1 block text-sm text-slate-500">Profesionales</span>
+          </div>
+        </div>
       </div>
-      <p class="mt-4 text-sm text-slate-500">Clientes ficticios de ejemplo para el proyecto educativo.</p>
+    </section>
+
+    <section class="mt-12 sm:mt-16" aria-labelledby="servicios">
+      <p class="eyebrow">Qué hacemos</p>
+      <h2 id="servicios" class="mt-3 text-3xl font-black tracking-tight">Servicios técnicos</h2>
+      <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <article class="card-pro rounded-2xl bg-white p-6"><span class="icon-box" aria-hidden="true">01</span><h3 class="mt-5 text-xl font-bold">Instalaciones eléctricas</h3><p class="mt-3 text-slate-600">Baja tensión para viviendas, comercios, naves e industrias.</p></article>
+        <article class="card-pro rounded-2xl bg-white p-6"><span class="icon-box" aria-hidden="true">02</span><h3 class="mt-5 text-xl font-bold">Mantenimiento y averías</h3><p class="mt-3 text-slate-600">Revisión de cuadros, reparación y mantenimiento preventivo.</p></article>
+        <article class="card-pro rounded-2xl bg-white p-6"><span class="icon-box" aria-hidden="true">03</span><h3 class="mt-5 text-xl font-bold">Certificados y revisiones</h3><p class="mt-3 text-slate-600">Boletines eléctricos y revisiones de instalaciones.</p></article>
+        <article class="card-pro rounded-2xl bg-white p-6"><span class="icon-box" aria-hidden="true">04</span><h3 class="mt-5 text-xl font-bold">Iluminación LED</h3><p class="mt-3 text-slate-600">Renovación eficiente de sistemas de iluminación.</p></article>
+        <article class="card-pro rounded-2xl bg-white p-6"><span class="icon-box" aria-hidden="true">05</span><h3 class="mt-5 text-xl font-bold">Recarga y autoconsumo</h3><p class="mt-3 text-slate-600">Puntos de recarga y instalaciones fotovoltaicas.</p></article>
+        <article class="card-pro rounded-2xl border-cyan-200 bg-slate-900 p-6 text-white"><p class="text-xs font-bold uppercase tracking-widest text-cyan-300">Nuevo servicio</p><h3 class="mt-4 text-xl font-bold">Mantenimiento conectado</h3><p class="mt-3 text-slate-300">Monitorizamos cuadros para detectar cambios y actuar antes de una avería.</p></article>
+      </div>
+    </section>
+
+    <section class="mt-12 sm:mt-16" aria-labelledby="clientes">
+      <div class="flex items-end justify-between gap-4">
+        <div><p class="eyebrow">A quién cuidamos</p><h2 id="clientes" class="mt-3 text-3xl font-black tracking-tight">Nuestros clientes</h2></div>
+      </div>
+      <div id="lista-clientes" class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite"></div>
+      <p class="mt-4 text-sm text-slate-500">Lista cargada desde <code>datos/clientes.csv</code>. Los clientes son ficticios.</p>
     </section>
   </main>
 
-  <footer class="bg-slate-900 px-4 py-6 text-center text-sm text-slate-400">
-    ARGIA Instalaciones Eléctricas S.L. · Empresa ficticia con fines educativos
+  <footer class="argia-footer px-4 py-7 text-slate-300">
+    <div class="mx-auto flex max-w-7xl flex-col gap-2 text-sm sm:flex-row sm:items-center sm:justify-between">
+      <strong class="text-white">ARGIA Instalaciones Eléctricas S.L.</strong>
+      <span>Proyecto educativo · Instalación Conectada</span>
+    </div>
   </footer>
+  <script src="js/menu.js"></script>
 </body>
 </html>

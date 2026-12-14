@@ -5,31 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>La nube en ARGIA | Instalación Conectada</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="css/estilos.css">
 </head>
-<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800">
-  <header class="bg-slate-900 text-white">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4">
-      <a href="index.html" class="text-lg font-bold">ARGIA <span class="text-amber-400">Instalación Conectada</span></a>
-      <nav aria-label="Menú principal" class="hidden flex-wrap gap-x-5 gap-y-2 text-sm text-slate-300 sm:flex">
-        <a href="index.html" class="hover:text-white">Inicio</a>
-        <a href="nube.html" aria-current="page" class="text-white">La nube</a>
-        <a href="partes.html" class="hover:text-white">Partes</a>
-        <a href="instalacion.html" class="hover:text-white">Instalación conectada</a>
-        <a href="tecnologias.html" class="hover:text-white">Tecnologías</a>
-        <a href="propuesta.html" class="hover:text-white">Propuesta</a>
+<body class="min-h-screen flex flex-col">
+  <header class="argia-header sticky top-0 z-50 text-white">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
+      <a href="index.html" class="flex items-center gap-3" aria-label="Inicio ARGIA">
+        <span class="argia-brand-mark"><svg viewBox="0 0 24 24" class="h-5 w-5 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></span>
+        <span><strong class="block leading-none">ARGIA</strong><small class="text-slate-300">Instalación Conectada</small></span>
+      </a>
+      <nav class="argia-nav hidden items-center gap-5 text-sm font-semibold text-slate-300 lg:flex" aria-label="Menú principal">
+        <a href="index.html" class="py-3">Inicio</a><a href="nube.html" aria-current="page" class="py-3">La nube</a><a href="partes.html" class="py-3">Partes</a><a href="instalacion.html" class="py-3">Instalación</a><a href="tecnologias.html" class="py-3">Tecnologías</a><a href="propuesta.html" class="py-3">Propuesta</a>
       </nav>
-      <details class="relative sm:hidden">
-        <summary class="cursor-pointer rounded-lg border border-slate-600 px-3 py-2 text-sm font-semibold">☰ Menú</summary>
-        <nav aria-label="Menú principal móvil" class="absolute right-0 z-10 mt-2 grid min-w-52 gap-1 rounded-xl bg-white p-2 text-slate-800 shadow-xl">
-          <a href="index.html" class="rounded-lg px-3 py-2 hover:bg-slate-100">Inicio</a>
-          <a href="nube.html" aria-current="page" class="rounded-lg bg-slate-100 px-3 py-2 font-semibold">La nube</a>
-          <a href="partes.html" class="rounded-lg px-3 py-2 hover:bg-slate-100">Partes</a>
-          <a href="instalacion.html" class="rounded-lg px-3 py-2 hover:bg-slate-100">Instalación conectada</a>
-          <a href="tecnologias.html" class="rounded-lg px-3 py-2 hover:bg-slate-100">Tecnologías</a>
-          <a href="propuesta.html" class="rounded-lg px-3 py-2 hover:bg-slate-100">Propuesta</a>
-        </nav>
-      </details>
+      <button type="button" data-menu-boton aria-expanded="false" aria-controls="menu-movil" class="rounded-lg border border-slate-600 px-3 py-2 font-bold lg:hidden"><span aria-hidden="true">☰</span><span class="sr-only">Abrir menú</span></button>
     </div>
+    <nav id="menu-movil" data-menu-movil data-mobile="true" class="absolute left-0 right-0 hidden border-t border-slate-700 bg-slate-900 p-4 shadow-xl lg:hidden" aria-label="Menú principal móvil">
+      <div class="mx-auto grid max-w-7xl gap-1">
+        <a href="index.html" class="rounded-lg px-4 py-3 hover:bg-slate-800">Inicio</a><a href="nube.html" aria-current="page" class="rounded-lg bg-slate-800 px-4 py-3 font-bold">La nube</a><a href="partes.html" class="rounded-lg px-4 py-3 hover:bg-slate-800">Partes</a><a href="instalacion.html" class="rounded-lg px-4 py-3 hover:bg-slate-800">Instalación</a><a href="tecnologias.html" class="rounded-lg px-4 py-3 hover:bg-slate-800">Tecnologías</a><a href="propuesta.html" class="rounded-lg px-4 py-3 hover:bg-slate-800">Propuesta</a>
+      </div>
+    </nav>
   </header>
 
   <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:py-14">
@@ -210,8 +204,12 @@
     </section>
   </main>
 
-  <footer class="bg-slate-900 px-4 py-6 text-center text-sm text-slate-400">
-    ARGIA Instalaciones Eléctricas S.L. · Empresa ficticia con fines educativos
+  <footer class="argia-footer px-4 py-7 text-slate-300">
+    <div class="mx-auto flex max-w-7xl flex-col gap-2 text-sm sm:flex-row sm:items-center sm:justify-between">
+      <strong class="text-white">ARGIA Instalaciones Eléctricas S.L.</strong>
+      <span>Proyecto educativo · Instalación Conectada</span>
+    </div>
   </footer>
+  <script src="js/menu.js"></script>
 </body>
 </html>
